@@ -52,9 +52,20 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:12px;tex
 footer{text-align:center;color:var(--mu);padding:30px;border-top:1px solid var(--bd);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,onSnapshot,query,orderBy,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+try{
+ const app=initializeApp({apiKey:"AIzaSyAqDiuu3cBOtgFKdTSmF72FBrACShxCUJU",authDomain:"yahya-protofolio.firebaseapp.com",projectId:"yahya-protofolio",appId:"1:672551607057:web:e04e913160d88d22cb4ab0"});
+ const db=getFirestore(app,"default"),auth=getAuth(app),col=()=>collection(db,"inquiries");
+ window.FBX={add:o=>addDoc(col(),o),
+  watch:(ok,err)=>onSnapshot(query(col(),orderBy("at","desc")),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),err),
+  upd:(id,v)=>updateDoc(doc(db,"inquiries",id),v),del:id=>deleteDoc(doc(db,"inquiries",id)),
+  login:()=>signInWithPopup(auth,new GoogleAuthProvider()),out:()=>signOut(auth),onAuth:cb=>onAuthStateChanged(auth,cb)};
+}catch(e){window.FBERR=e.message}
+window.dispatchEvent(new Event("fbx"));
+</script>
 </head>
 <body>
 <div class="glow"></div>
@@ -138,14 +149,15 @@ addEventListener("hashchange",route);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(c=>{if(c.dataset.d)return;c.dataset.d=1;const T=+c.dataset.n;let k=0;const s=setInterval(()=>{k+=Math.max(1,T/30);if(k>=T){k=T;clearInterval(s)}c.textContent=Math.round(k)+(T>=30&&T!==24?"+":"")},35)});io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 
-let rows=[],fdb=null,auth=null,unsub=null,isAdmin=false;
-try{if(!FB.apiKey.startsWith("PASTE")&&window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();auth=firebase.auth();}}catch(e){}
-if(auth){auth.onAuthStateChanged(u=>{isAdmin=!!u&&u.email===ADMIN;if(unsub){unsub();unsub=null}
- if(isAdmin){unsub=fdb.collection("inquiries").orderBy("at","desc").onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>{$("lnote").textContent="Could not load requests: "+e.message})}
- else if(u){$("lnote").textContent="This Google account is not the site owner.";auth.signOut()}
- render()})}
-$("lb").onclick=()=>{if(!auth){$("lnote").textContent="Database is not set up yet. Add your Firebase keys first.";return}
- auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("lnote").textContent=e.message)};
+let rows=[],unsub=null,isAdmin=false;
+function setup(){if(!window.FBX)return;
+ FBX.onAuth(u=>{isAdmin=!!u&&u.email===ADMIN;if(unsub){unsub();unsub=null}
+  if(isAdmin){unsub=FBX.watch(r=>{rows=r;render()},e=>{$("lnote").textContent="Could not load requests: "+(e.code||e.message)})}
+  else if(u){$("lnote").textContent="This Google account is not the site owner.";FBX.out()}
+  render()})}
+addEventListener("fbx",setup);if(window.FBX)setup();
+$("lb").onclick=()=>{if(!window.FBX){$("lnote").textContent="Database not connected: "+(window.FBERR||"please refresh the page");return}
+ FBX.login().catch(e=>$("lnote").textContent=e.code||e.message)};
 function render(){
  $("login").hidden=isAdmin;$("dash").hidden=!isAdmin;if(!isAdmin)return;const d=rows;
  $("dnote").textContent=d.length?"":"No requests yet – new ones will appear here live.";
@@ -155,15 +167,15 @@ function render(){
  $("tb").replaceChildren(...d.map(r=>{const tr=document.createElement("tr");
   [r.name,r.contact,r.service,r.text].forEach(v=>{const td=document.createElement("td");td.textContent=v||"";tr.append(td)});
   const st=document.createElement("td"),p=document.createElement("span");p.className="pill"+(r.status==="done"?" done":"");p.textContent=r.status==="done"?"Done":"New";st.append(p);tr.append(st);
-  const ac=document.createElement("td"),b=document.createElement("button");b.className="btn sm";b.textContent=r.status==="done"?"Reopen":"Mark done";b.onclick=()=>fdb.collection("inquiries").doc(r.id).update({status:r.status==="done"?"new":"done"});
-  const x=document.createElement("button");x.className="btn ghost sm";x.textContent="✕";x.style.marginLeft="6px";x.onclick=()=>{if(confirm("Delete this request?"))fdb.collection("inquiries").doc(r.id).delete()};ac.append(b,x);tr.append(ac);return tr}));}
+  const ac=document.createElement("td"),b=document.createElement("button");b.className="btn sm";b.textContent=r.status==="done"?"Reopen":"Mark done";b.onclick=()=>FBX.upd(r.id,{status:r.status==="done"?"new":"done"});
+  const x=document.createElement("button");x.className="btn ghost sm";x.textContent="✕";x.style.marginLeft="6px";x.onclick=()=>{if(confirm("Delete this request?"))FBX.del(r.id)};ac.append(b,x);tr.append(ac);return tr}));}
 $("f").onsubmit=async e=>{e.preventDefault();
  const o={name:$("n").value.trim(),contact:$("m").value.trim(),service:$("s").value,text:$("t").value.trim(),status:"new",at:Date.now()};
- let saved=false;
- if(fdb){try{await fdb.collection("inquiries").add(o);saved=true}catch(_){}}
- $("msg").textContent=saved?"✅ Thank you! Your request was received. Opening WhatsApp for a quick reply…":"Opening WhatsApp so you can send your request directly…";
+ let saved=false,err="not connected";
+ if(window.FBX){try{await FBX.add(o);saved=true}catch(x){err=x.code||x.message}}
+ $("msg").textContent=saved?"✅ Thank you! Your request was received. Opening WhatsApp…":"Could not save to database ("+err+"). Opening WhatsApp so you can send it directly…";
  const t="Hello Yahya, I’m "+o.name+". Service: "+o.service+". "+o.text+" (Contact: "+o.contact+")";
- setTimeout(()=>window.open(wl(t),"_blank","noopener"),900);e.target.reset();};
+ e.target.reset();setTimeout(()=>{location.href=wl(t)},saved?1200:3500);};
 route();
 </script>
 </body>
