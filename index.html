@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PixelForge Studio – Video Editing, Shopify & Web Development</title>
+<style>
+:root{--bg:#0b0d17;--card:#141828;--tx:#eef0fa;--mu:#9aa1c0;--ac:#7c5cff;--ac2:#22d3ee;--bd:#252b45;--ok:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f6fc;--card:#fff;--tx:#12142a;--mu:#5c6285;--bd:#e0e3f2}}
+:root[data-theme="light"]{--bg:#f5f6fc;--card:#fff;--tx:#12142a;--mu:#5c6285;--bd:#e0e3f2}
+:root[data-theme="dark"]{--bg:#0b0d17;--card:#141828;--tx:#eef0fa;--mu:#9aa1c0;--bd:#252b45}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;overflow-x:hidden}
+.glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,#7c5cff33,transparent),radial-gradient(500px 400px at 85% 30%,#22d3ee22,transparent);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30px,-20px) scale(1.08)}}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav div{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:var(--mu);text-decoration:none;font-size:.92rem;transition:.25s}nav a:hover,nav a.on{color:var(--tx)}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;border:0;font-weight:600;cursor:pointer;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--ac),#5b8cff);transition:transform .25s,box-shadow .25s;font-size:.95rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px #7c5cff55}.btn.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.view{display:none;padding:0 5vw 90px;max-width:1150px;margin:auto}.view.show{display:block;animation:enter .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.98);filter:blur(6px)}}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.tag{width:fit-content;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;color:var(--ac2);font-size:.85rem;background:var(--card)}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;font-weight:800}h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);max-width:560px;font-size:1.1rem}.row{display:flex;gap:12px;flex-wrap:wrap}
+h2{font-size:2rem;margin:70px 0 8px}.sub{color:var(--mu);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);border-color:var(--ac);box-shadow:0 18px 40px #7c5cff22}
+.ic{font-size:2rem;margin-bottom:10px}.card h3{margin-bottom:6px}.card p{color:var(--mu);font-size:.93rem}
+.stats .card{text-align:center}.num{font-size:2.3rem;font-weight:800;color:var(--ac2)}
+.work{height:170px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff33 50%,transparent 70%);transform:translateX(-100%);transition:.7s}.card:hover .work::after{transform:translateX(100%)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+form{display:grid;gap:12px;max-width:560px}input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #7c5cff33}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #25d36688;text-decoration:none;font-size:1.9rem;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 18px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
+.wrap{overflow-x:auto}.pill{padding:3px 10px;border-radius:99px;font-size:.78rem;background:#7c5cff26;color:var(--ac)}.pill.done{background:#22c55e26;color:var(--ok)}
+.sm{padding:6px 12px;font-size:.8rem;border-radius:8px}.note{color:var(--mu);font-size:.85rem;margin:10px 0}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px}.bars div{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(var(--ac2),var(--ac));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative}
+.bars small{position:absolute;bottom:-22px;left:0;right:0;text-align:center;color:var(--mu);font-size:.72rem}
+.work{display:none}.mock{height:190px;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid var(--bd);background:#0f1222;position:relative;font-size:.62rem;color:#cfd3ee}
+.bar{height:22px;background:#1b2038;display:flex;align-items:center;gap:5px;padding:0 9px}.bar i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar b{margin-left:8px;flex:1;height:12px;border-radius:6px;background:#0f1222;font-weight:400;padding:0 8px;line-height:12px;color:#8b92b8;font-size:.55rem}
+.pg{padding:10px;display:grid;gap:8px}.ban{height:58px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:700;font-size:.8rem;color:#fff}.ban em{font-style:normal;background:#fff;color:#111;border-radius:6px;padding:4px 9px;font-size:.6rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{border-radius:8px;background:#1b2038;padding:6px;transition:transform .35s}.tile u{display:block;height:42px;border-radius:6px;margin-bottom:5px}.tile s{text-decoration:none;color:#22d3ee}.card:hover .tile{transform:translateY(-4px)}.card:hover .tile:nth-child(2){transition-delay:.08s}.card:hover .tile:nth-child(3){transition-delay:.16s}
+.vid{height:100%;background:linear-gradient(135deg,#3b1d8f,#0e7490);display:grid;place-items:center;position:relative}.play{width:56px;height:56px;border-radius:50%;background:#ffffffee;display:grid;place-items:center;transition:transform .3s}.play::after{content:"";border-left:16px solid #5b3fd6;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.card:hover .play{transform:scale(1.18)}
+.tl{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:#000a;display:grid;gap:4px}.tl div{display:flex;gap:3px;height:9px}.tl em{border-radius:3px;background:#7c5cff}.tl em:nth-child(2n){background:#22d3ee}.tl em:nth-child(3n){background:#f97316}.tl span{display:flex;justify-content:space-between}
+.wa svg{width:34px;height:34px;fill:#fff}.wab{display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#fff;border:0}.wab svg{width:20px;height:20px;fill:#fff}.wab:hover{box-shadow:0 10px 28px #25d36666}
+footer{text-align:center;color:var(--mu);padding:30px;border-top:1px solid var(--bd);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,onSnapshot,query,orderBy,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+try{
+ const app=initializeApp({apiKey:"AIzaSyAqDiuu3cBOtgFKdTSmF72FBrACShxCUJU",authDomain:"yahya-protofolio.firebaseapp.com",projectId:"yahya-protofolio",appId:"1:672551607057:web:e04e913160d88d22cb4ab0"});
+ const db=getFirestore(app,"default"),auth=getAuth(app),col=()=>collection(db,"inquiries");
+ window.FBX={add:o=>addDoc(col(),o),
+  watch:(ok,err)=>onSnapshot(query(col(),orderBy("at","desc")),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),err),
+  upd:(id,v)=>updateDoc(doc(db,"inquiries",id),v),del:id=>deleteDoc(doc(db,"inquiries",id)),
+  login:()=>signInWithPopup(auth,new GoogleAuthProvider()),out:()=>signOut(auth),onAuth:cb=>onAuthStateChanged(auth,cb)};
+}catch(e){window.FBERR=e.message}
+window.dispatchEvent(new Event("fbx"));
+</script>
+</head>
+<body>
+<div class="glow"></div>
+<nav><span class="logo">PixelForge Studio</span>
+<div><a href="#home" data-v="home">Home</a><a href="#services" data-v="home">Services</a><a href="#work" data-v="home">Work</a><a href="#contact" data-v="home">Contact</a></div></nav>
+
+<main>
+<section class="view show" id="v-home">
+<div class="hero" id="home">
+<span class="tag">● Available for new projects</span>
+<h1>I create <span>videos, stores</span> &amp; websites that grow your business.</h1>
+<p>Professional video editing, Shopify stores, business websites and graphic design – delivered fast, with a clean look that makes customers trust you.</p>
+<div class="row"><a class="btn" href="#contact">Start a Project</a><a class="btn wab" id="waHero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chat on WhatsApp</a></div>
+</div>
+
+<div class="grid stats rv">
+<div class="card"><div class="num" data-n="50">0</div>Projects delivered</div>
+<div class="card"><div class="num" data-n="30">0</div>Happy clients</div>
+<div class="card"><div class="num" data-n="4">0</div>Core services</div>
+<div class="card"><div class="num" data-n="24">0</div>Hour reply time</div>
+</div>
+
+<h2 id="services" class="rv">Services</h2><p class="sub rv">Everything your brand needs online, in one place.</p>
+<div class="grid">
+<div class="card rv"><div class="ic">🎬</div><h3>Video Editing</h3><p>Reels, YouTube, ads and promo videos with smooth cuts, colour grading and captions.</p></div>
+<div class="card rv"><div class="ic">🛍️</div><h3>Shopify Stores</h3><p>Professional online stores with product setup, payments, theme customisation and speed tuning.</p></div>
+<div class="card rv"><div class="ic">💼</div><h3>Business Websites</h3><p>Modern, responsive full-stack websites with admin dashboards and databases.</p></div>
+<div class="card rv"><div class="ic">🎨</div><h3>Graphic Design</h3><p>Logos, social posts, banners and brand kits that look polished and consistent.</p></div>
+</div>
+
+<h2 id="work" class="rv">Selected Work</h2><p class="sub rv">A few of my recent projects.</p>
+<div class="grid">
+<div class="card rv"><div class="work" style="background:linear-gradient(135deg,#7c5cff,#22d3ee)">🎞️</div><div class="mock"><div class="vid"><div class="play"></div><div class="tl"><span><b>Brand Promo.mp4</b><b>00:42 / 01:30</b></span><div><em style="flex:3"></em><em style="flex:2"></em><em style="flex:4"></em><em style="flex:2"></em><em style="flex:3"></em><em style="flex:1"></em></div></div></div></div><h3>Video Editing Samples</h3><p>Reels, promos and edited videos for clients</p></div>
+<div class="card rv"><div class="work" style="background:linear-gradient(135deg,#f97316,#ec4899)">🛒</div><div class="mock"><div class="bar"><i></i><i></i><i></i><b>myshop.com</b></div><div class="pg"><div class="ban" style="background:linear-gradient(135deg,#f97316,#ec4899)">New Collection – Up to 40% off<em>Shop now</em></div><div class="tiles"><div class="tile"><u style="background:#fb923c"></u>Product<br><s>$29</s></div><div class="tile"><u style="background:#a78bfa"></u>Product<br><s>$45</s></div><div class="tile"><u style="background:#34d399"></u>Product<br><s>$19</s></div></div></div></div><h3>Online Shop</h3><p>Shopify store built for a client</p></div>
+<div class="card rv"><div class="work" style="background:linear-gradient(135deg,#10b981,#3b82f6)">🦺</div><div class="mock"><div class="bar"><i></i><i></i><i></i><b>safetycourses.com</b></div><div class="pg"><div class="ban" style="background:linear-gradient(135deg,#059669,#2563eb)">Professional Safety Training<em>Enroll</em></div><div class="tiles"><div class="tile"><u style="background:#ef4444"></u>Fire Safety<br><s>Enroll</s></div><div class="tile"><u style="background:#eab308"></u>First Aid<br><s>Enroll</s></div><div class="tile"><u style="background:#3b82f6"></u>Work at Height<br><s>Enroll</s></div></div></div></div><h3>Safety Courses Website</h3><p>Professional course website for safety training</p></div>
+</div>
+
+<h2 id="contact" class="rv">Let’s work together</h2><p class="sub rv">Send your request – it reaches me directly, and you can also message on WhatsApp.</p>
+<div class="rv" style="display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<form id="f">
+<input id="n" placeholder="Your name" required maxlength="80">
+<input id="m" type="text" placeholder="Email or WhatsApp number" required maxlength="120">
+<select id="s"><option>Video Editing</option><option>Shopify Store</option><option>Business Website</option><option>Graphic Design</option></select>
+<textarea id="t" rows="4" placeholder="Tell me about your project" required maxlength="1000"></textarea>
+<button class="btn" type="submit">Send Request</button><div class="note" id="msg"></div>
+</form>
+<div class="card"><h3>Direct contact</h3><p style="margin:10px 0">📱 WhatsApp: <a id="waTxt" target="_blank" rel="noopener" style="color:var(--ac2)">0313 7641500</a></p><p>✉️ Email: <a href="mailto:ymardan02@gmail.com" style="color:var(--ac2)">ymardan02@gmail.com</a></p></div>
+</div>
+</section>
+
+<section class="view" id="v-dashboard">
+<h2 style="margin-top:50px">Dashboard</h2><p class="sub">Client requests received through the contact form.</p>
+<div id="login" class="card" style="max-width:480px"><h3>Admin login</h3><p class="note" id="lnote">Only the site owner can see requests.</p><button class="btn" id="lb">Sign in with Google</button></div>
+<div id="dash" hidden>
+<div class="grid stats" style="margin-bottom:24px">
+<div class="card"><div class="num" id="kT">0</div>Total requests</div>
+<div class="card"><div class="num" id="kN">0</div>New</div>
+<div class="card"><div class="num" id="kD">0</div>Completed</div></div>
+<div class="card" style="margin-bottom:24px"><h3 style="margin-bottom:16px">Requests by service</h3><div class="bars" id="bars"></div><div style="height:22px"></div></div>
+<div class="card"><h3 style="margin-bottom:10px">Inbox</h3><div class="note" id="dnote"></div>
+<div class="wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Message</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+</section>
+</main>
+
+<a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<footer><a href="#dashboard" style="color:inherit;text-decoration:none">©</a> 2026 PixelForge Studio by Yahya Khan · Video Editing · Shopify · Web Development · Graphic Design</footer>
+
+<script>
+// ====== PASTE YOUR FIREBASE KEYS HERE ======
+const FB={apiKey:"AIzaSyAqDiuu3cBOtgFKdTSmF72FBrACShxCUJU",authDomain:"yahya-protofolio.firebaseapp.com",projectId:"yahya-protofolio",appId:"1:672551607057:web:e04e913160d88d22cb4ab0"};
+// ===========================================
+const ADMIN="ymardan02@gmail.com",WA="923137641500";
+const wl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t||"Hello Yahya, I want to discuss a project.");
+["waHero","waTxt","waFab"].forEach(i=>document.getElementById(i).href=wl());
+const $=id=>document.getElementById(id);
+function route(){const h=location.hash.slice(1);const v=h==="dashboard"?"dashboard":"home";
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("show",e.id==="v-"+v));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(h||"home")));
+ if(v==="dashboard")render();else if(h)setTimeout(()=>$(h)&&$(h).scrollIntoView(),50);else scrollTo(0,0);}
+addEventListener("hashchange",route);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(c=>{if(c.dataset.d)return;c.dataset.d=1;const T=+c.dataset.n;let k=0;const s=setInterval(()=>{k+=Math.max(1,T/30);if(k>=T){k=T;clearInterval(s)}c.textContent=Math.round(k)+(T>=30&&T!==24?"+":"")},35)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+
+let rows=[],unsub=null,isAdmin=false;
+function setup(){if(!window.FBX)return;
+ FBX.onAuth(u=>{isAdmin=!!u&&u.email===ADMIN;if(unsub){unsub();unsub=null}
+  if(isAdmin){unsub=FBX.watch(r=>{rows=r;render()},e=>{$("lnote").textContent="Could not load requests: "+(e.code||e.message)})}
+  else if(u){$("lnote").textContent="This Google account is not the site owner.";FBX.out()}
+  render()})}
+addEventListener("fbx",setup);if(window.FBX)setup();
+$("lb").onclick=()=>{if(!window.FBX){$("lnote").textContent="Database not connected: "+(window.FBERR||"please refresh the page");return}
+ FBX.login().catch(e=>$("lnote").textContent=e.code||e.message)};
+function render(){
+ $("login").hidden=isAdmin;$("dash").hidden=!isAdmin;if(!isAdmin)return;const d=rows;
+ $("dnote").textContent=d.length?"":"No requests yet – new ones will appear here live.";
+ $("kT").textContent=d.length;$("kN").textContent=d.filter(r=>r.status!=="done").length;$("kD").textContent=d.filter(r=>r.status==="done").length;
+ const sv=["Video Editing","Shopify Store","Business Website","Graphic Design"],mx=Math.max(1,...sv.map(s=>d.filter(r=>r.service===s).length));
+ $("bars").replaceChildren(...sv.map(s=>{const c=d.filter(r=>r.service===s).length,b=document.createElement("div"),m=document.createElement("small");m.textContent=s.split(" ")[0]+" ("+c+")";b.append(m);requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.height=Math.max(6,c/mx*100)+"%"));return b}));
+ $("tb").replaceChildren(...d.map(r=>{const tr=document.createElement("tr");
+  [r.name,r.contact,r.service,r.text].forEach(v=>{const td=document.createElement("td");td.textContent=v||"";tr.append(td)});
+  const st=document.createElement("td"),p=document.createElement("span");p.className="pill"+(r.status==="done"?" done":"");p.textContent=r.status==="done"?"Done":"New";st.append(p);tr.append(st);
+  const ac=document.createElement("td"),b=document.createElement("button");b.className="btn sm";b.textContent=r.status==="done"?"Reopen":"Mark done";b.onclick=()=>FBX.upd(r.id,{status:r.status==="done"?"new":"done"});
+  const x=document.createElement("button");x.className="btn ghost sm";x.textContent="✕";x.style.marginLeft="6px";x.onclick=()=>{if(confirm("Delete this request?"))FBX.del(r.id)};ac.append(b,x);tr.append(ac);return tr}));}
+$("f").onsubmit=async e=>{e.preventDefault();
+ const o={name:$("n").value.trim(),contact:$("m").value.trim(),service:$("s").value,text:$("t").value.trim(),status:"new",at:Date.now()};
+ let saved=false,err="not connected";
+ if(window.FBX){try{await FBX.add(o);saved=true}catch(x){err=x.code||x.message}}
+ $("msg").textContent=saved?"✅ Thank you! Your request was received. Opening WhatsApp…":"Could not save to database ("+err+"). Opening WhatsApp so you can send it directly…";
+ const t="Hello Yahya, I’m "+o.name+". Service: "+o.service+". "+o.text+" (Contact: "+o.contact+")";
+ e.target.reset();setTimeout(()=>{location.href=wl(t)},saved?1200:3500);};
+route();
+</script>
+</body>
+</html>
