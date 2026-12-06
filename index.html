@@ -29,6 +29,7 @@ h2{font-size:clamp(1.9rem,3.5vw,2.5rem);margin:76px 0 8px;letter-spacing:-.045em
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:25px;transition:transform .25s,border-color .25s,box-shadow .25s;box-shadow:0 5px 18px #19345a08}
 .card:hover{transform:translateY(-5px);border-color:#c7d7f5;box-shadow:0 16px 35px #19345a12}
+.stack-card{padding:30px;min-height:100%;}.stack-card h3{font-size:1.2rem;margin-bottom:9px}.stack-group{margin-top:17px}.stack-group>b{display:block;font-size:.82rem;color:var(--ink);margin-bottom:8px}.stack-tags{display:flex;flex-wrap:wrap;gap:7px}.stack-tags span{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 10px;font-size:.76rem;color:var(--ink);line-height:1.2}
 .ic{font-size:1.7rem;margin-bottom:12px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--soft)}.card h3{margin-bottom:7px;font-size:1.08rem}.card p{color:var(--muted);font-size:.93rem}
 .stats .card{text-align:center}.num{font-size:2.2rem;font-weight:820;color:var(--blue)}
 .work{height:170px;border-radius:10px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden}
@@ -103,7 +104,7 @@ window.dispatchEvent(new Event("fbx"));
 <div class="grid">
 <div class="card rv"><div class="ic">🎬</div><h3>Video Editing</h3><p>Reels, YouTube, ads and promo videos with smooth cuts, colour grading and captions.</p></div>
 <div class="card rv"><div class="ic">🛍️</div><h3>Shopify Stores</h3><p>Professional online stores with product setup, payments, theme customisation and speed tuning.</p></div>
-<div class="card rv"><div class="ic">💼</div><h3>Business Websites</h3><p>Modern, responsive full-stack websites with admin dashboards and databases.</p></div>
+<div class="card rv stack-card"><div class="ic">💻</div><h3>Full-Stack Web Development</h3><p>Responsive frontend, backend APIs, databases, authentication, deployment and Linux server workflows.</p><div class="stack-group"><b>Frontend</b><div class="stack-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div><div class="stack-group"><b>Backend</b><div class="stack-tags"><span>Node.js</span><span>Express.js</span><span>Python</span><span>Django</span><span>REST APIs</span><span>PHP</span></div></div><div class="stack-group"><b>Databases &amp; Auth</b><div class="stack-tags"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Firebase</span><span>Supabase</span><span>Authentication</span></div></div><div class="stack-group"><b>Linux, DevOps &amp; Tools</b><div class="stack-tags"><span>Linux (Ubuntu)</span><span>Terminal / Bash</span><span>SSH</span><span>Git</span><span>GitHub</span><span>Docker</span><span>Nginx</span><span>Apache</span><span>Vercel</span><span>Netlify</span><span> cPanel</span><span>VS Code</span><span>Postman</span></div></div></div>
 <div class="card rv"><div class="ic">🎨</div><h3>Graphic Design</h3><p>Logos, social posts, banners and brand kits that look polished and consistent.</p></div>
 </div>
 
