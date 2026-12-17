@@ -215,7 +215,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .key{height:58px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:500 24px var(--font-d)}
 .key:active{background:var(--surface2)}
 .key.empty{visibility:hidden}
-.public-demo-warning{max-width:440px;margin:0 auto;padding:9px 12px;text-align:center;background:#FFF1CC;color:#674600;border:1px solid #E7C36C;border-radius:12px;font:600 11px/1.35 var(--font-b);letter-spacing:.02em}
 .demohint{margin-top:16px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:99px;padding:6px 14px;display:inline-block}
 
 /* sheet */
@@ -231,7 +230,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @media (prefers-reduced-motion: reduce){.dots.bad{animation:none}.sw,.sw::after{transition:none}}
 </style>
 
-<div class="public-demo-warning">UNOFFICIAL DEMO · NOT A REAL WALLET · NOT AFFILIATED WITH UPaisa · NO REAL PAYMENTS</div>
 <div id="app"></div>
 
 <script>
@@ -494,7 +492,7 @@ function dots(){var h='';for(var i=0;i<6;i++)h+='<span class="dot '+(i<ui.pin.le
 function lockView(){
   return '<div class="lock"><div class="mark">U<i>.</i></div><h1>U Paisa</h1><p>Welcome back, '+esc(S.name.split(' ')[0])+'</p>'+
    dots()+'<p style="min-height:22px;color:var(--neg);font-size:14px" role="alert">'+(ui.err||'Enter your 6-digit PIN')+'</p>'+keypad()+
-   '<span class="demohint">Demo PIN: <b>112233</b></span></div>';
+   '<span class="demohint">Demo only · No real payments</span></div>';
 }
 
 function sheetView(){
