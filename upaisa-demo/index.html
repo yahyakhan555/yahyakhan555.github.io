@@ -1,0 +1,653 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>U Paisa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: single phone-width column, centered on desktop. Hero balance card, 4 quick actions, activity list, fixed 5-tab nav. */
+:root{
+  --bg:#F1F4F2; --surface:#FFFFFF; --surface2:#E7EEEA; --ink:#0F1C17; --muted:#586A62; --line:#D8E1DC;
+  --brand:#0A5C47; --on-brand:#FFFFFF; --accent:#E8A021; --pos:#0B7A4B; --neg:#BF3B2F; --focus:#0A5C47;
+  --cardink:#10231C; --scrim:rgba(8,17,14,.5);
+  --font-d:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08110E; --surface:#101C17; --surface2:#182821; --ink:#E8F1ED; --muted:#93A79E; --line:#233630;
+    --brand:#0F7A5F; --accent:#F0B04A; --pos:#4FD197; --neg:#FF8A7D; --focus:#4FD197; --cardink:#0B1713; --scrim:rgba(0,0,0,.65);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08110E; --surface:#101C17; --surface2:#182821; --ink:#E8F1ED; --muted:#93A79E; --line:#233630;
+  --brand:#0F7A5F; --accent:#F0B04A; --pos:#4FD197; --neg:#FF8A7D; --focus:#4FD197; --cardink:#0B1713; --scrim:rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font:15px/1.45 var(--font-b);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0; -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--font-d);margin:0;text-wrap:balance}
+.num{font-family:var(--font-d);font-variant-numeric:tabular-nums}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#app{max-width:440px;margin:0 auto;padding-block:18px 120px;min-height:100vh}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--surface2);color:var(--brand);display:grid;place-items:center;font:600 15px var(--font-d);flex:none}
+:root[data-theme="dark"] .avatar{color:var(--pos)}
+.greet{min-width:0;flex:1}
+.greet small{display:block;color:var(--muted);font-size:13px}
+.greet b{font:600 17px var(--font-d);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);flex:none}
+
+/* balance card */
+.balcard{position:relative;overflow:hidden;background:var(--brand);color:var(--on-brand);border-radius:24px;padding:20px 20px 18px}
+.balcard svg.arc{position:absolute;right:-40px;top:-30px;width:220px;height:220px;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2;pointer-events:none}
+.balcard .lbl{font-size:13px;opacity:.85;display:flex;align-items:center;gap:8px}
+.balcard .amt{font:600 38px/1.15 var(--font-d);margin:6px 0 14px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.balcard .amt small{font-size:16px;font-weight:500;opacity:.85;margin-right:4px}
+.balcard .amt .dec{font-size:18px;opacity:.8}
+.balcard .acct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.balcard .acct span{opacity:.9;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500;background:rgba(255,255,255,.16)}
+.eye{color:inherit;opacity:.9;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px}
+
+/* quick actions */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:500;text-align:center}
+.act .b{width:54px;height:54px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand)}
+:root[data-theme="dark"] .act .b{color:var(--pos)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .act .b,:root:not([data-theme="light"]) .avatar{color:var(--pos)}}
+
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sect h2{font-size:17px}
+.sect button{color:var(--brand);font-weight:600;font-size:13.5px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sect button{color:var(--pos)}}
+:root[data-theme="dark"] .sect button{color:var(--pos)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.panel.pad{padding:16px}
+.flow3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow3 .box small{display:block;color:var(--muted);font-size:12.5px}
+.flow3 .box b{font:600 18px var(--font-d);display:block;margin-top:2px}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface2);margin-top:14px;gap:2px}
+.bar i{display:block;height:100%}
+.bar .in{background:var(--pos)}.bar .out{background:var(--accent)}
+
+/* tx rows */
+.tx{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;width:100%}
+.tx + .tx{border-top:1px solid var(--line)}
+.tx .ic{width:42px;height:42px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;color:var(--brand)}
+:root[data-theme="dark"] .tx .ic{color:var(--pos)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tx .ic{color:var(--pos)}}
+.tx .t{min-width:0}
+.tx .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .t small{color:var(--muted);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .a{font:600 15px var(--font-d);font-variant-numeric:tabular-nums;text-align:right}
+.tx .a.in{color:var(--pos)}
+.daylabel{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px}
+
+/* pages */
+.pagehead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.pagehead h1{font-size:22px}
+.title{font-size:24px;margin-bottom:16px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;font-size:16px}
+.field input::placeholder{color:var(--muted);opacity:.7}
+.amtfield{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.amtfield span{font:500 18px var(--font-d);color:var(--muted)}
+.amtfield input{border:0;background:none;font:600 32px var(--font-d);width:100%;min-width:0;padding:0;outline:none;font-variant-numeric:tabular-nums}
+.amtfield:focus-within{outline:2px solid var(--focus)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500}
+.chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.payees{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px}
+.payee{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;min-width:64px;text-align:center}
+.payee .avatar{width:50px;height:50px;border:2px solid transparent}
+.payee.on .avatar{border-color:var(--brand);background:var(--surface)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--brand);color:var(--on-brand);font-weight:600;border-radius:16px;padding:15px 18px;font-size:16px;text-align:center}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{color:var(--neg)}
+.btn + .btn{margin-top:10px}
+.err{color:var(--neg);font-size:13.5px;font-weight:500;margin:0 2px 12px}
+.biller{display:grid;grid-template-columns:42px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px 0;width:100%}
+.biller + .biller{border-top:1px solid var(--line)}
+.biller .ic{width:42px;height:42px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font:600 13px var(--font-d);color:var(--brand)}
+:root[data-theme="dark"] .biller .ic{color:var(--pos)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .biller .ic{color:var(--pos)}}
+.biller small{color:var(--muted);display:block;font-size:12.5px}
+.biller svg{color:var(--muted);width:16px;height:16px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:14px}
+.kv + .kv{border-top:1px solid var(--line)}
+.kv span:first-child{color:var(--muted);flex:none}
+.kv span:last-child{text-align:right;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.kv button{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.billbox{margin:6px 0 16px}
+.billbox .big{font:600 30px var(--font-d);font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--muted)}
+
+/* receipt */
+.rcpt{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.rtop{background:var(--brand);color:var(--on-brand);padding:18px 20px 24px;text-align:center;position:relative;overflow:hidden}
+.rtop svg.arc{position:absolute;right:-60px;top:-60px;width:220px;height:220px;fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.2;pointer-events:none}
+.rbrand{display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--font-d);opacity:.95;position:relative}
+.mark.sm{width:26px;height:26px;border-radius:8px;font-size:15px;background:rgba(255,255,255,.18);color:#fff}
+.badge{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:18px auto 14px;box-shadow:0 0 0 8px rgba(255,255,255,.2);animation:pop .45s cubic-bezier(.2,1.4,.4,1);position:relative}
+.badge svg{width:40px;height:40px;fill:none;stroke:#0B7A4B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.badge path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .2s ease-out forwards}
+.rtop h2{font-size:19px;position:relative}
+.ramt{font:700 38px/1.15 var(--font-d);font-variant-numeric:tabular-nums;margin:6px 0 4px;position:relative;letter-spacing:-.01em}
+.rdate{font-size:13px;opacity:.85;position:relative}
+.perf{position:relative;height:0;border-top:2px dashed var(--line);margin:0 22px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf::before{left:-35px}.perf::after{right:-35px}
+.rbody{padding:8px 20px 4px}
+.rfoot{text-align:center;color:var(--muted);font-size:13px;padding:14px 20px 18px;border-top:1px solid var(--line);margin-top:6px}
+.rfoot small{display:block;margin-top:2px;font-size:12px;opacity:.85}
+.ok-pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);color:var(--pos);padding:3px 10px;border-radius:99px;font-weight:600;font-size:12.5px}
+.ok-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pos)}
+.rbtns{margin-top:18px}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* transfer destination */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface2);border-radius:16px;padding:4px;margin-bottom:16px}
+.seg button{border-radius:12px;padding:10px 6px;font-size:13px;font-weight:500;text-align:center;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.subl{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 6px;display:block}
+.fine{font-size:12px;color:var(--muted);margin:-6px 2px 14px;line-height:1.4}
+
+@media (prefers-reduced-motion: reduce){.badge{animation:none}.badge path{animation:none;stroke-dashoffset:0}}
+
+/* cards */
+.card3d{position:relative;overflow:hidden;background:var(--cardink);color:#fff;border-radius:22px;padding:20px;aspect-ratio:1.586/1;display:flex;flex-direction:column;justify-content:space-between;max-width:100%}
+.card3d svg.arc{position:absolute;right:-50px;bottom:-70px;width:260px;height:260px;fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.2}
+.card3d .r1{display:flex;justify-content:space-between;align-items:center;position:relative}
+.card3d .logo{font:700 18px var(--font-d);letter-spacing:.02em}
+.card3d .logo i{color:var(--accent);font-style:normal}
+.card3d .chip2{width:38px;height:28px;border-radius:7px;background:linear-gradient(135deg,#E9C46A,#B8893A);opacity:.95}
+.card3d .pan{font:500 20px var(--font-d);letter-spacing:.08em;font-variant-numeric:tabular-nums;position:relative}
+.card3d .r3{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;position:relative}
+.card3d .r3 small{display:block;opacity:.7;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+.card3d .r3 b{font:600 14px var(--font-d)}
+.card3d.frozen{filter:grayscale(1) brightness(.7)}
+.frozen-tag{position:absolute;inset:0;display:none;place-items:center;font:600 18px var(--font-d);letter-spacing:.1em;text-transform:uppercase}
+.card3d.frozen .frozen-tag{display:grid}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;width:100%}
+.switchrow + .switchrow{border-top:1px solid var(--line)}
+.switchrow small{display:block;color:var(--muted);font-size:12.5px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw[aria-checked="true"]{background:var(--brand)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.nav-in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;font-size:11.5px;font-weight:500;color:var(--muted);border-radius:12px;text-align:center}
+.nav button.on{color:var(--brand);font-weight:600}
+:root[data-theme="dark"] .nav button.on{color:var(--pos)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nav button.on{color:var(--pos)}}
+
+/* lock + keypad */
+.lock{display:grid;gap:8px;justify-items:center;text-align:center;padding-top:6vh}
+.mark{width:64px;height:64px;border-radius:20px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font:700 32px var(--font-d)}
+.mark i{font-style:normal;color:var(--accent)}
+.lock h1{font-size:26px;margin-top:10px}
+.lock p{color:var(--muted);margin:0}
+.dots{display:flex;gap:12px;justify-content:center;margin:22px 0 8px;min-height:16px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.dot.f{background:var(--ink);border-color:var(--ink)}
+.dots.bad{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:300px;margin:10px auto 0}
+.key{height:58px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:500 24px var(--font-d)}
+.key:active{background:var(--surface2)}
+.key.empty{visibility:hidden}
+.public-demo-warning{max-width:440px;margin:0 auto;padding:9px 12px;text-align:center;background:#FFF1CC;color:#674600;border:1px solid #E7C36C;border-radius:12px;font:600 11px/1.35 var(--font-b);letter-spacing:.02em}
+.demohint{margin-top:16px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:99px;padding:6px 14px;display:inline-block}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.sheet{width:100%;max-width:440px;background:var(--surface);border-radius:26px 26px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:94vh;overflow-y:auto}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:18px;text-align:center}
+.sheet .sum{text-align:center;margin:6px 0 4px}
+.sheet .sum .big{font:600 30px var(--font-d);font-variant-numeric:tabular-nums}
+.sheet .sum small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:500;z-index:60;max-width:90vw;text-align:center}
+.demo{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+@media (prefers-reduced-motion: reduce){.dots.bad{animation:none}.sw,.sw::after{transition:none}}
+</style>
+
+<div class="public-demo-warning">UNOFFICIAL DEMO · NOT A REAL WALLET · NOT AFFILIATED WITH UPaisa · NO REAL PAYMENTS</div>
+<div id="app"></div>
+
+<script>
+(function(){
+'use strict';
+var PIN='112233', KEY='upaisa-demo-v1', DAY=864e5;
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var ACCT='U-0042 7731 5589', IBAN='PK36 UPAY 0042 7731 5589 1234';
+
+function grp(n){var s=String(Math.round(Math.abs(n)));if(s.length<=3)return s;var l=s.slice(-3),r=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',');return r+','+l}
+function rs(n){return 'Rs '+grp(n)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fdate(ts){var d=new Date(ts),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', '+h+':'+m+' '+ap}
+function sd(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()}
+function dlabel(ts){var d=new Date(ts),diff=Math.round((sd(new Date())-sd(d))/DAY);if(diff===0)return 'Today';if(diff===1)return 'Yesterday';return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
+function newRef(){return 'UP'+Math.random().toString(36).slice(2,8).toUpperCase()+String(Date.now()).slice(-4)}
+function initials(n){return String(n||'U').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()||'U'}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+
+/* ---------- icons ---------- */
+var P={
+ home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+ pay:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ send:'<path d="M7 17L17 7M8.5 7H17v8.5"/>',
+ recv:'<path d="M17 7L7 17M15.5 17H7V8.5"/>',
+ bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ chev:'<path d="M9 5l7 7-7 7"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ del:'<path d="M21 6H9l-6 6 6 6h12z"/><path d="M13 10l4 4m0-4l-4 4"/>'
+};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
+var CATICON={salary:'recv',add:'recv',transfer:'send',bill:'bill',topup:'phone',shop:'bag'};
+
+/* ---------- state ---------- */
+function seed(){
+  var now=Date.now();
+  function at(d,h,m){var x=new Date(now-d*DAY);x.setHours(h,m,0,0);return x.getTime()}
+  var tx=[
+   {id:'UPK4F2A9101',type:'in',cat:'salary',title:'Salary credit',sub:'Northwind Pvt Ltd',amt:125000,ts:at(10,10,5),rows:[['From','Northwind Pvt Ltd'],['Type','Salary credit']]},
+   {id:'UPK8B7C2210',type:'out',cat:'bill',title:'K-Electric',sub:'Electricity bill',amt:9200,ts:at(8,18,42),rows:[['Biller','K-Electric'],['Consumer no.','0142 8890 12'],['Billing month','Oct 2026']]},
+   {id:'UPS3D9E4452',type:'out',cat:'bill',title:'SSGC',sub:'Gas bill',amt:2450,ts:at(7,12,15),rows:[['Biller','SSGC'],['Consumer no.','7710 4423 08'],['Billing month','Oct 2026']]},
+   {id:'UPT6A1B7783',type:'out',cat:'transfer',title:'Sent to Ali Raza',sub:'U-0051 2290 1134',amt:3500,ts:at(5,20,3),rows:[['To','Ali Raza'],['Account','U-0051 2290 1134'],['Note','Dinner share']]},
+   {id:'UPM2C5D9034',type:'out',cat:'shop',title:'Online purchase',sub:'Card ending 4821',amt:3850,ts:at(4,15,27),rows:[['Merchant','Online store'],['Card','Debit ending 4821']]},
+   {id:'UPJ9E3F1165',type:'out',cat:'topup',title:'Jazz top-up',sub:'0300 1234567',amt:1000,ts:at(3,9,51),rows:[['Network','Jazz'],['Mobile number','0300 1234567']]},
+   {id:'UPH5B8A6297',type:'out',cat:'transfer',title:'Sent to Hira Khan',sub:'U-0033 8841 7720',amt:5000,ts:at(2,19,36),rows:[['To','Hira Khan'],['Account','U-0033 8841 7720'],['Note','Gift']]}
+  ];
+  return {name:'Muhammad Ahmed',balance:100000,tx:tx,frozen:false,online:true,hide:false};
+}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o.balance==='number'&&Array.isArray(o.tx))return o}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+var ui={unlocked:false,tab:'home',flow:null,step:0,data:{},sheet:null,pending:null,pin:'',bad:false,err:'',toast:'',filter:'all',receipt:null,cardShow:false};
+
+var PAYEES=[
+ {name:'Ali Raza',acct:'U-0051 2290 1134'},{name:'Hira Khan',acct:'U-0033 8841 7720'},
+ {name:'Usman Tariq',acct:'U-0067 1203 5589'},{name:'Sana Malik',acct:'U-0029 4410 6672'}
+];
+var BILLERS=[
+ {id:'ke',name:'K-Electric',cat:'Electricity'},{id:'lesco',name:'LESCO',cat:'Electricity'},{id:'iesco',name:'IESCO',cat:'Electricity'},
+ {id:'ssgc',name:'SSGC',cat:'Gas'},{id:'sngpl',name:'SNGPL',cat:'Gas'},
+ {id:'ptcl',name:'PTCL Broadband',cat:'Internet'},{id:'nayatel',name:'Nayatel',cat:'Internet'},
+ {id:'kwsb',name:'KWSB',cat:'Water'}
+];
+var NETS=['Jazz','Zong','Telenor','Ufone'];
+var HOLDERS=['Tariq Mehmood','Farah Siddiqui','Bilal Ahmed','Nadia Hussain','Kamran Sheikh','Rabia Anwar'];
+
+/* ---------- views ---------- */
+function greetWord(){var h=new Date().getHours();return h<5?'Hello':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function balHTML(){
+  if(S.hide)return '<small>Rs</small>•••••••';
+  var g=grp(S.balance);return '<small>Rs</small>'+g+'<span class="dec">.00</span>';
+}
+function txRow(t,i){
+  var sign=t.type==='in'?'+':'−';
+  return '<button class="tx" data-act="openTx" data-i="'+t.id+'"><span class="ic">'+ic(CATICON[t.cat]||'bag')+'</span>'+
+    '<span class="t"><b>'+esc(t.title)+'</b><small>'+esc(t.sub)+' · '+fdate(t.ts)+'</small></span>'+
+    '<span class="a '+(t.type==='in'?'in':'')+'">'+sign+' '+grp(t.amt)+'</span></button>';
+}
+function sortedTx(){return S.tx.slice().sort(function(a,b){return b.ts-a.ts})}
+
+function homeView(){
+  var now=Date.now(),inn=0,out=0;
+  S.tx.forEach(function(t){if(t.ts>now-30*DAY){if(t.type==='in')inn+=t.amt;else out+=t.amt}});
+  var tot=inn+out||1, recent=sortedTx().slice(0,5);
+  return '<div class="top"><div class="avatar">'+esc(initials(S.name))+'</div>'+
+    '<div class="greet"><small>'+greetWord()+'</small><b>'+esc(S.name)+'</b></div>'+
+    '<button class="iconbtn" data-act="lock" aria-label="Lock app">'+ic('lock')+'</button></div>'+
+    '<section class="balcard"><svg class="arc" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="40"/><circle cx="110" cy="110" r="70"/><circle cx="110" cy="110" r="100"/></svg>'+
+    '<div class="lbl">Available balance <button class="eye" data-act="hide" aria-label="'+(S.hide?'Show':'Hide')+' balance">'+ic(S.hide?'eyeoff':'eye')+'</button></div>'+
+    '<div class="amt">'+balHTML()+'</div>'+
+    '<div class="acct"><span>Account '+ACCT+'</span><span class="pill">Savings</span></div></section>'+
+    '<div class="acts">'+
+      act('send','send','Send money')+act('bill','bill','Pay bills')+act('phone','topup','Top-up')+act('card','tabcards','Cards')+
+    '</div>'+
+    '<section class="panel pad"><div class="flow3"><div class="box"><small>Money in · 30 days</small><b class="num" style="color:var(--pos)">'+rs(inn)+'</b></div>'+
+    '<div class="box"><small>Money out · 30 days</small><b class="num">'+rs(out)+'</b></div></div>'+
+    '<div class="bar" aria-hidden="true"><i class="in" style="width:'+(inn/tot*100)+'%"></i><i class="out" style="width:'+(out/tot*100)+'%"></i></div></section>'+
+    '<div class="sect"><h2>Recent activity</h2><button data-act="tab" data-t="history">See all</button></div>'+
+    '<div class="panel">'+recent.map(txRow).join('')+'</div>'+
+    '<p class="demo">Demo mode · no real money moves</p>';
+}
+function act(icon,a,label){return '<button class="act" data-act="'+a+'"><span class="b">'+ic(icon)+'</span>'+label+'</button>'}
+
+function payView(){
+  function svc(icon,a,t,d){return '<button class="tx" data-act="'+a+'"><span class="ic">'+ic(icon)+'</span><span class="t"><b>'+t+'</b><small>'+d+'</small></span><span class="a" style="color:var(--muted)">'+ic('chev').replace('class="i"','class="i" style="width:16px;height:16px"')+'</span></button>'}
+  return '<h1 class="title">Payments</h1>'+
+   '<div class="panel">'+svc('send','send','Send money','Transfer to any U Paisa account')+svc('bill','bill','Pay bills','Electricity, gas, internet, water')+svc('phone','topup','Mobile top-up','Jazz, Zong, Telenor, Ufone')+'</div>'+
+   '<div class="sect"><h2>Frequent payees</h2></div><div class="panel">'+
+   PAYEES.map(function(p,i){return '<button class="tx" data-act="sendTo" data-i="'+i+'"><span class="ic" style="font:600 14px var(--font-d)">'+initials(p.name)+'</span><span class="t"><b>'+p.name+'</b><small>'+p.acct+'</small></span><span class="a" style="color:var(--muted)">Send</span></button>'}).join('')+'</div>';
+}
+
+function historyView(){
+  var list=sortedTx().filter(function(t){return ui.filter==='all'||t.type===ui.filter});
+  var html='',last='';
+  list.forEach(function(t){var l=dlabel(t.ts);if(l!==last){if(last)html+='</div>';html+='<div class="daylabel">'+l+'</div><div class="panel">';last=l}html+=txRow(t)});
+  if(last)html+='</div>';
+  if(!list.length)html='<div class="panel pad" style="text-align:center;color:var(--muted)">No transactions yet.</div>';
+  function chip(k,l){return '<button class="chip '+(ui.filter===k?'on':'')+'" data-act="filter" data-k="'+k+'">'+l+'</button>'}
+  return '<h1 class="title" style="margin-bottom:6px">History</h1><div class="chips">'+chip('all','All')+chip('in','Money in')+chip('out','Money out')+'</div>'+html;
+}
+
+function cardsView(){
+  var pan=ui.cardShow?'5290 1147 3302 4821':'•••• •••• •••• 4821', cvv=ui.cardShow?'318':'•••';
+  function sw(k,on,t,d){return '<button class="switchrow" data-act="'+k+'"><span><b style="font-weight:600">'+t+'</b><small>'+d+'</small></span><span class="sw" role="switch" aria-checked="'+on+'" aria-label="'+t+'"></span></button>'}
+  return '<h1 class="title">Cards</h1>'+
+   '<div class="card3d '+(S.frozen?'frozen':'')+'"><svg class="arc" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="40"/><circle cx="110" cy="110" r="70"/><circle cx="110" cy="110" r="100"/></svg>'+
+   '<div class="r1"><span class="logo">U<i>Paisa</i></span><span class="chip2"></span></div>'+
+   '<div class="pan">'+pan+'</div>'+
+   '<div class="r3"><div><small>Card holder</small><b>'+esc(S.name.toUpperCase())+'</b></div><div><small>Expiry</small><b>09/29</b></div><div><small>CVV</small><b>'+cvv+'</b></div></div>'+
+   '<div class="frozen-tag">Frozen</div></div>'+
+   '<div style="height:14px"></div>'+
+   '<button class="btn ghost" data-act="showCard">'+ic(ui.cardShow?'eyeoff':'eye')+(ui.cardShow?'Hide card details':'Show card details')+'</button>'+
+   '<div class="sect"><h2>Card controls</h2></div><div class="panel">'+
+   sw('freeze',S.frozen,'Freeze card','Block all payments instantly')+
+   sw('online',S.online,'Online payments','Allow web and app purchases')+'</div>'+
+   '<div class="sect"><h2>Limits</h2></div><div class="panel"><div class="kv"><span>Online / POS</span><span class="num">'+rs(100000)+' per day</span></div><div class="kv"><span>ATM withdrawal</span><span class="num">'+rs(50000)+' per day</span></div></div>'+
+   '<p class="demo">Demo card · not valid for real payments</p>';
+}
+
+function moreView(){
+  function kv(l,v,copy){return '<div class="kv"><span>'+l+'</span><span>'+(copy?'<button data-act="copy" data-v="'+esc(v)+'">'+esc(v)+' '+ic('copy').replace('class="i"','class="i" style="width:15px;height:15px"')+'</button>':esc(v))+'</span></div>'}
+  return '<h1 class="title">More</h1>'+
+   '<section class="panel pad" style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="avatar" style="width:54px;height:54px;font-size:18px">'+esc(initials(S.name))+'</div><div style="min-width:0"><b class="num" style="font-size:18px;display:block;overflow:hidden;text-overflow:ellipsis">'+esc(S.name)+'</b><small style="color:var(--muted)">Savings account · Verified</small></div></section>'+
+   '<label class="field"><span>Account holder name</span><input id="nm" type="text" maxlength="30" value="'+esc(S.name)+'" data-change="name" autocomplete="off"></label>'+
+   '<div class="sect"><h2>Account details</h2></div><div class="panel">'+kv('Account no.',ACCT,1)+kv('IBAN',IBAN,1)+kv('Branch','Digital · Karachi')+kv('Daily transfer limit',rs(200000))+'</div>'+
+   '<div class="sect"><h2>Demo tools</h2></div>'+
+   '<button class="btn" data-act="addFunds">'+ic('plus')+'Add Rs 1,00,000 demo funds</button>'+
+   '<button class="btn ghost" data-act="reset">Reset demo data</button>'+
+   '<button class="btn ghost" data-act="lock">'+ic('lock')+'Lock app</button>'+
+   '<p class="demo">U Paisa demo · PIN is 1234 · no real money or bank account is connected</p>';
+}
+
+function tabView(){
+  return {home:homeView,pay:payView,history:historyView,cards:cardsView,more:moreView}[ui.tab]();
+}
+
+function navView(){
+  var T=[['home','Home','home'],['pay','Pay','pay'],['history','History','clock'],['cards','Cards','card'],['more','More','user']];
+  return '<nav class="nav" aria-label="Main"><div class="nav-in">'+T.map(function(t){return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-t="'+t[0]+'"'+(ui.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+t[1]+'</button>'}).join('')+'</div></nav>';
+}
+
+function head(t){return '<div class="pagehead"><button class="iconbtn" data-act="back" aria-label="Back">'+ic('back')+'</button><h1>'+t+'</h1></div>'}
+function errHTML(){return ui.err?'<p class="err" role="alert">'+esc(ui.err)+'</p>':''}
+function balNote(){return '<p class="hint">Available balance: <b class="num">'+rs(S.balance)+'</b></p>'}
+
+var WALLETS=['Easypaisa','JazzCash','SadaPay','NayaPay'];
+var BANKS=['HBL','UBL','MCB Bank','Allied Bank','Meezan Bank','Bank Alfalah','Askari Bank','Faysal Bank','Standard Chartered','Bank Al Habib','Habib Metro','Soneri Bank'];
+var PURPOSES=['Family','Rent','Bills','Business','Other'];
+function sendView(){
+  var d=ui.data,dest=d.dest||'upaisa';
+  var lbl=dest==='bank'?'IBAN or account number':dest==='wallet'?'Wallet mobile number':'Account number or mobile';
+  var ph=dest==='bank'?'PK36 XXXX 0000 0000 0000 0000':dest==='wallet'?'03XX XXXXXXX':'U-0000 0000 0000 or 03XX XXXXXXX';
+  function seg(k,t){return '<button class="'+(dest===k?'on':'')+'" data-act="dest" data-k="'+k+'" role="tab" aria-selected="'+(dest===k)+'">'+t+'</button>'}
+  var inst='';
+  if(dest==='wallet'||dest==='bank'){
+    inst='<span class="subl">'+(dest==='wallet'?'Choose wallet':'Choose bank')+'</span><div class="chips" style="margin-top:0">'+
+      (dest==='wallet'?WALLETS:BANKS).map(function(n){return '<button class="chip '+(d.inst===n?'on':'')+'" data-act="inst" data-n="'+n+'">'+n+'</button>'}).join('')+'</div>';
+  }
+  var payees=dest==='upaisa'?'<div class="payees">'+PAYEES.map(function(p,i){return '<button class="payee '+(d.sel===i?'on':'')+'" data-act="pickPayee" data-i="'+i+'"><span class="avatar">'+initials(p.name)+'</span>'+p.name.split(' ')[0]+'</button>'}).join('')+'</div>':'';
+  return head('Send money')+
+   '<div class="seg" role="tablist" aria-label="Send to">'+seg('upaisa','U Paisa')+seg('wallet','Mobile wallet')+seg('bank','Other bank')+'</div>'+
+   inst+payees+
+   '<label class="field"><span>'+lbl+'</span><input id="acct" data-bind="acct" '+(dest==='bank'?'':'inputmode="numeric" ')+'value="'+esc(d.acct||'')+'" placeholder="'+ph+'" autocomplete="off"></label>'+
+   '<label class="field"><span>Account title</span><input id="ttl" data-bind="name" value="'+esc(d.name||'')+'" maxlength="40" placeholder="Name of the receiver" autocomplete="off"></label>'+
+   '<div class="field"><span>Amount</span><div class="amtfield"><span>Rs</span><input id="amt" data-bind="amt" data-num="1" inputmode="numeric" placeholder="0" value="'+esc(d.amt||'')+'" aria-label="Amount in rupees"></div>'+balNote()+'</div>'+
+   '<div class="chips">'+[1000,5000,10000,25000].map(function(v){return '<button class="chip" data-act="setAmt" data-v="'+v+'">'+grp(v)+'</button>'}).join('')+'</div>'+
+   '<span class="subl">Purpose of payment</span><div class="chips" style="margin-top:0">'+PURPOSES.map(function(n){return '<button class="chip '+(d.purpose===n?'on':'')+'" data-act="purpose" data-p="'+n+'">'+n+'</button>'}).join('')+'</div>'+
+   '<label class="field"><span>Note (optional)</span><input id="note" data-bind="note" value="'+esc(d.note||'')+'" maxlength="40" placeholder="e.g. Rent, dinner" autocomplete="off"></label>'+
+   errHTML()+'<button class="btn" data-act="sendNext">Continue</button>';
+}
+
+function billsView(){
+  var d=ui.data;
+  if(ui.step===0){
+    var cats=[],html='';
+    BILLERS.forEach(function(b){if(cats.indexOf(b.cat)<0)cats.push(b.cat)});
+    cats.forEach(function(c){
+      html+='<div class="daylabel">'+c+'</div><div class="panel">'+BILLERS.filter(function(b){return b.cat===c}).map(function(b){
+        return '<button class="biller" data-act="pickBiller" data-id="'+b.id+'"><span class="ic">'+initials(b.name)+'</span><span><b>'+b.name+'</b><small>'+b.cat+'</small></span>'+ic('chev')+'</button>'}).join('')+'</div>';
+    });
+    return head('Pay bills')+'<p class="hint" style="margin:-8px 2px 0">Choose a company to pay.</p>'+html;
+  }
+  var b=BILLERS.filter(function(x){return x.id===d.biller})[0], bill=d.bill;
+  return head(b.name)+
+   '<label class="field"><span>Consumer / reference number</span><input id="cons" data-bind="cons" data-num="1" inputmode="numeric" maxlength="14" value="'+esc(d.cons||'')+'" placeholder="Enter your number" autocomplete="off"></label>'+
+   (bill?'':'<button class="btn" data-act="fetchBill">Fetch bill</button><button class="btn ghost" data-act="demoBill">Use demo number</button>')+
+   errHTML()+
+   (bill?'<section class="panel pad billbox"><span class="tag">Unpaid</span><div class="big">'+rs(bill.amt)+'</div>'+
+     '<div class="kv"><span>Customer</span><span>'+esc(bill.holder)+'</span></div><div class="kv"><span>Billing month</span><span>'+bill.month+'</span></div><div class="kv"><span>Due date</span><span>'+bill.due+'</span></div></section>'+balNote()+'<div style="height:10px"></div><button class="btn" data-act="payBill">Pay '+rs(bill.amt)+'</button>':'');
+}
+
+function topupView(){
+  var d=ui.data;
+  return head('Mobile top-up')+
+   '<div class="field"><span>Network</span><div class="chips" style="margin:0">'+NETS.map(function(n){return '<button class="chip '+(d.net===n?'on':'')+'" data-act="pickNet" data-n="'+n+'">'+n+'</button>'}).join('')+'</div></div>'+
+   '<label class="field"><span>Mobile number</span><input id="mob" data-bind="mob" data-num="1" inputmode="numeric" maxlength="11" value="'+esc(d.mob||'')+'" placeholder="03XXXXXXXXX" autocomplete="off"></label>'+
+   '<div class="field"><span>Amount</span><div class="amtfield"><span>Rs</span><input id="tamt" data-bind="amt" data-num="1" inputmode="numeric" placeholder="0" value="'+esc(d.amt||'')+'" aria-label="Top-up amount in rupees"></div>'+balNote()+'</div>'+
+   '<div class="chips">'+[100,200,500,1000,2000].map(function(v){return '<button class="chip" data-act="setAmt" data-v="'+v+'">'+grp(v)+'</button>'}).join('')+'</div>'+
+   errHTML()+'<button class="btn" data-act="topNext">Continue</button>';
+}
+
+function receiptView(){
+  var t=ui.receipt,inn=t.type==='in';
+  var rows=(t.rows||[]).slice();
+  rows.push(['Reference no.',t.id]);rows.push(['Fee','Rs 0']);
+  return '<div class="pagehead"><button class="iconbtn" data-act="done" aria-label="Close">'+ic('back')+'</button><h1>Receipt</h1></div>'+
+   '<article class="rcpt"><div class="rtop"><svg class="arc" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="40"/><circle cx="110" cy="110" r="70"/><circle cx="110" cy="110" r="100"/></svg>'+
+   '<div class="rbrand"><span class="mark sm">U<i>.</i></span>U Paisa</div>'+
+   '<div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.7 3.7L17.5 8.8"/></svg></div>'+
+   '<h2>'+(inn?'Money received':'Payment successful')+'</h2><div class="ramt">'+(inn?'+ ':'')+rs(t.amt)+'</div><div class="rdate">'+fdate(t.ts)+'</div></div>'+
+   '<div class="perf"></div>'+
+   '<div class="rbody"><div class="kv"><span>Status</span><span><span class="ok-pill">Successful</span></span></div>'+
+   rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'+
+   '<div class="rfoot">Thank you for banking with U Paisa<small>Demo receipt · no real money moved</small></div></article>'+
+   '<div class="rbtns"><button class="btn" data-act="done">Done</button><button class="btn ghost" data-act="copy" data-v="'+esc(t.id)+'">'+ic('copy')+'Copy reference</button></div>';
+}
+
+function flowView(){
+  return {send:sendView,bills:billsView,topup:topupView,receipt:receiptView}[ui.flow]();
+}
+
+function keypad(){
+  var k='';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){k+='<button class="key" data-act="key" data-k="'+n+'" aria-label="'+n+'">'+n+'</button>'});
+  return '<div class="keypad">'+k+'<span class="key empty"></span><button class="key" data-act="key" data-k="0" aria-label="0">0</button><button class="key" data-act="key" data-k="del" aria-label="Delete">'+ic('del')+'</button></div>';
+}
+function dots(){var h='';for(var i=0;i<6;i++)h+='<span class="dot '+(i<ui.pin.length?'f':'')+'"></span>';return '<div class="dots '+(ui.bad?'bad':'')+'" role="img" aria-label="'+ui.pin.length+' of 6 digits entered">'+h+'</div>'}
+
+function lockView(){
+  return '<div class="lock"><div class="mark">U<i>.</i></div><h1>U Paisa</h1><p>Welcome back, '+esc(S.name.split(' ')[0])+'</p>'+
+   dots()+'<p style="min-height:22px;color:var(--neg);font-size:14px" role="alert">'+(ui.err||'Enter your 6-digit PIN')+'</p>'+keypad()+
+   '<span class="demohint">Demo PIN: <b>112233</b></span></div>';
+}
+
+function sheetView(){
+  if(!ui.sheet)return '';
+  var p=ui.pending;
+  return '<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-label="Confirm with PIN"><div class="grab"></div><h2>Confirm with PIN</h2>'+
+   '<div class="sum"><small>'+esc(p.title)+'</small><div class="big">'+rs(p.amt)+'</div><small>'+esc(p.sub)+'</small></div>'+
+   dots()+'<p style="text-align:center;min-height:20px;margin:0;font-size:13.5px;color:'+(ui.err?'var(--neg)':'var(--muted)')+'">'+(ui.err||'Enter your PIN to authorise')+'</p>'+keypad()+
+   '<button class="btn ghost" style="margin-top:14px" data-act="closeSheet">Cancel</button></div></div>';
+}
+
+function render(){
+  var main;
+  if(!ui.unlocked)main=lockView();
+  else if(ui.flow)main=flowView();
+  else main=tabView();
+  var nav=(ui.unlocked&&!ui.flow)?navView():'';
+  document.getElementById('app').innerHTML=main+nav+sheetView()+(ui.toast?'<div class="toast" role="status">'+esc(ui.toast)+'</div>':'');
+}
+var tt;
+function toast(m){ui.toast=m;clearTimeout(tt);tt=setTimeout(function(){ui.toast='';render()},2200);render()}
+function go(top){render();if(top)window.scrollTo(0,0)}
+
+/* ---------- actions ---------- */
+function openFlow(f,data){ui.flow=f;ui.step=0;ui.data=data||{};ui.err='';go(true)}
+function askPin(p){ui.pending=p;ui.sheet=true;ui.pin='';ui.err='';ui.bad=false;render()}
+function execute(){
+  var p=ui.pending;
+  if(p.amt>S.balance){ui.sheet=null;ui.err='Insufficient balance. You have '+rs(S.balance)+'.';render();return}
+  S.balance-=p.amt;
+  var t={id:newRef(),type:'out',cat:p.cat,title:p.title,sub:p.sub,amt:p.amt,ts:Date.now(),rows:p.rows,bal:S.balance};
+  S.tx.push(t);save();
+  ui.sheet=null;ui.pending=null;ui.receipt=t;ui.flow='receipt';ui.err='';go(true);
+}
+function pinKey(k){
+  if(ui.bad)return;
+  if(k==='del')ui.pin=ui.pin.slice(0,-1);
+  else if(ui.pin.length<6)ui.pin+=k;
+  ui.err='';render();
+  if(ui.pin.length===6){
+    setTimeout(function(){
+      if(ui.pin===PIN){
+        if(!ui.unlocked){ui.unlocked=true;ui.pin='';ui.err='';go(true)}
+        else execute();
+      }else{ui.bad=true;ui.err='Incorrect PIN. Try again.';render();setTimeout(function(){ui.bad=false;ui.pin='';render()},420)}
+    },160);
+  }
+}
+function num(v){return parseInt(String(v||'').replace(/\D/g,''),10)||0}
+
+var A={
+ key:function(d){pinKey(d.k)},
+ scrim:function(d,e,t){if(e.target===t){ui.sheet=null;ui.pin='';render()}},
+ closeSheet:function(){ui.sheet=null;ui.pin='';ui.err='';render()},
+ lock:function(){ui.unlocked=false;ui.pin='';ui.err='';ui.tab='home';ui.flow=null;go(true)},
+ hide:function(){S.hide=!S.hide;save();render()},
+ tab:function(d){ui.tab=d.t;ui.err='';go(true)},
+ tabcards:function(){ui.tab='cards';go(true)},
+ send:function(){openFlow('send',{dest:'upaisa'})},
+ sendTo:function(d){var p=PAYEES[+d.i];openFlow('send',{dest:'upaisa',sel:+d.i,acct:p.acct,name:p.name})},
+ bill:function(){openFlow('bills',{})},
+ topup:function(){openFlow('topup',{net:'Jazz'})},
+ back:function(){
+   ui.err='';
+   if(ui.flow==='bills'&&ui.step>0){ui.step=0;ui.data={};go(true)}else{ui.flow=null;go(true)}
+ },
+ done:function(){ui.flow=null;ui.receipt=null;go(true)},
+ pickPayee:function(d){var p=PAYEES[+d.i];ui.data.sel=+d.i;ui.data.acct=p.acct;ui.data.name=p.name;render()},
+ setAmt:function(d){ui.data.amt=String(d.v);render()},
+ sendNext:function(){
+   var d=ui.data,dest=d.dest||'upaisa',amt=num(d.amt),acct=String(d.acct||'').trim(),raw=acct.replace(/[\s-]/g,'').toUpperCase(),name=String(d.name||'').trim();
+   if(dest==='bank'&&!d.inst){ui.err="Select the receiver's bank.";return render()}
+   if(dest==='wallet'&&!/^03\d{9}$/.test(raw)){ui.err='Enter an 11-digit mobile number starting with 03.';return render()}
+   if(dest==='bank'&&!(/^PK\d{2}[A-Z]{4}\d{16}$/.test(raw)||/^\d{10,20}$/.test(raw))){ui.err='Enter a valid IBAN or a 10 to 20 digit account number.';return render()}
+   if(dest==='upaisa'&&raw.replace(/\D/g,'').length<8){ui.err='Enter a valid account number or mobile number.';return render()}
+   if(raw===IBAN.replace(/\s/g,'')||raw.replace(/\D/g,'')===ACCT.replace(/\D/g,'')){ui.err="You can't send money to your own account.";return render()}
+   if(name.length<2){ui.err='Enter the account title (receiver name).';return render()}
+   if(amt<10){ui.err='Minimum transfer is Rs 10.';return render()}
+   if(amt>200000){ui.err='Daily transfer limit is Rs 2,00,000.';return render()}
+   if(amt>S.balance){ui.err='Insufficient balance. You have '+rs(S.balance)+'.';return render()}
+   ui.err='';
+   var type=dest==='upaisa'?'Within U Paisa':dest==='wallet'?'Raast · Mobile wallet':'IBFT · Bank transfer';
+   var inst=dest==='upaisa'?'U Paisa':d.inst;
+   var rows=[['Transfer type',type],['Account title',name],[dest==='wallet'?'Wallet':'Bank',inst],[dest==='bank'?'Account / IBAN':'Account',acct]];
+   if(d.purpose)rows.push(['Purpose',d.purpose]);
+   if(d.note&&d.note.trim())rows.push(['Note',d.note.trim()]);
+   askPin({kind:'send',cat:'transfer',title:'Sent to '+name,sub:dest==='upaisa'?acct:inst+' · '+acct,amt:amt,rows:rows});
+ },
+ dest:function(d){var x=ui.data;x.dest=d.k;x.acct='';x.name='';x.sel=null;x.inst=d.k==='wallet'?'Easypaisa':'';ui.err='';render()},
+ inst:function(d){ui.data.inst=d.n;render()},
+ purpose:function(d){ui.data.purpose=ui.data.purpose===d.p?'':d.p;render()},
+ pickBiller:function(d){ui.data={biller:d.id};ui.step=1;ui.err='';go(true)},
+ fetchBill:function(){
+   var c=String(ui.data.cons||'').replace(/\D/g,'');
+   if(c.length<6){ui.err='Enter at least 6 digits of your consumer number.';return render()}
+   var h=hash(c);
+   ui.data.bill={amt:Math.round((1800+h%14200)/10)*10,holder:HOLDERS[h%HOLDERS.length],month:'Oct 2026',due:fdate(Date.now()+7*DAY).split(',')[0]};
+   ui.err='';render();
+ },
+ demoBill:function(){ui.data.cons='0142889012';A.fetchBill()},
+ payBill:function(){
+   var b=BILLERS.filter(function(x){return x.id===ui.data.biller})[0],bill=ui.data.bill;
+   if(bill.amt>S.balance){ui.err='Insufficient balance. You have '+rs(S.balance)+'.';return render()}
+   askPin({kind:'bill',cat:'bill',title:b.name,sub:b.cat+' bill',amt:bill.amt,rows:[['Biller',b.name],['Consumer no.',ui.data.cons],['Customer',bill.holder],['Billing month',bill.month]]});
+ },
+ pickNet:function(d){ui.data.net=d.n;render()},
+ topNext:function(){
+   var d=ui.data,m=String(d.mob||'').replace(/\D/g,''),amt=num(d.amt);
+   if(!/^03\d{9}$/.test(m)){ui.err='Enter an 11-digit mobile number starting with 03.';return render()}
+   if(amt<50||amt>5000){ui.err='Top-up amount must be between Rs 50 and Rs 5,000.';return render()}
+   if(amt>S.balance){ui.err='Insufficient balance. You have '+rs(S.balance)+'.';return render()}
+   ui.err='';var f=m.slice(0,4)+' '+m.slice(4);
+   askPin({kind:'topup',cat:'topup',title:d.net+' top-up',sub:f,amt:amt,rows:[['Network',d.net],['Mobile number',f],['Type','Prepaid top-up']]});
+ },
+ filter:function(d){ui.filter=d.k;render()},
+ openTx:function(d){var t=S.tx.filter(function(x){return x.id===d.i})[0];if(t){ui.receipt=t;ui.flow='receipt';go(true)}},
+ showCard:function(){ui.cardShow=!ui.cardShow;render()},
+ freeze:function(){S.frozen=!S.frozen;save();render();toast(S.frozen?'Card frozen':'Card active')},
+ online:function(){S.online=!S.online;save();render()},
+ copy:function(d){
+   var v=d.v;
+   try{navigator.clipboard.writeText(v).then(function(){toast('Copied')},function(){toast('Copy not available here')})}catch(e){toast('Copy not available here')}
+ },
+ addFunds:function(){
+   S.balance+=100000;
+   S.tx.push({id:newRef(),type:'in',cat:'add',title:'Demo funds added',sub:'U Paisa demo credit',amt:100000,ts:Date.now(),rows:[['From','U Paisa demo credit'],['Type','Demo funds']],bal:S.balance});
+   save();render();toast('Rs 1,00,000 added to your balance');
+ },
+ reset:function(){var nm=S.name;S=seed();S.name=nm;save();ui.filter='all';render();toast('Demo data reset to Rs 1,00,000')}
+};
+
+var app=document.getElementById('app');
+app.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');
+  if(!t)return;
+  var f=A[t.getAttribute('data-act')];
+  if(f)f(t.dataset,e,t);
+});
+app.addEventListener('input',function(e){
+  var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-bind'))return;
+  var v=t.value;
+  if(t.hasAttribute('data-num')){v=v.replace(/\D/g,'');if(v!==t.value)t.value=v}
+  ui.data[t.getAttribute('data-bind')]=v;
+  if(t.getAttribute('data-bind')==='acct'&&ui.data.sel!=null){ui.data.sel=null;ui.data.name='';var tt2=document.getElementById('ttl');if(tt2)tt2.value=''}
+});
+app.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.getAttribute&&t.getAttribute('data-change')==='name'){
+    var v=t.value.trim();if(v){S.name=v;save();render();toast('Name updated')}
+  }
+});
+render();
+})();
+</script>
+
+</body></html>
