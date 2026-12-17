@@ -226,7 +226,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sheet .sum .big{font:600 30px var(--font-d);font-variant-numeric:tabular-nums}
 .sheet .sum small{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:500;z-index:60;max-width:90vw;text-align:center}
-.demo{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 @media (prefers-reduced-motion: reduce){.dots.bad{animation:none}.sw,.sw::after{transition:none}}
 </style>
 
@@ -235,7 +235,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <script>
 (function(){
 'use strict';
-var PIN='112233', KEY='upaisa-demo-v1', DAY=864e5;
+var PIN='112233', KEY='upaisa-simulation-v1', DAY=864e5;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var ACCT='U-0042 7731 5589', IBAN='PK36 UPAY 0042 7731 5589 1234';
 
@@ -340,7 +340,7 @@ function homeView(){
     '<div class="bar" aria-hidden="true"><i class="in" style="width:'+(inn/tot*100)+'%"></i><i class="out" style="width:'+(out/tot*100)+'%"></i></div></section>'+
     '<div class="sect"><h2>Recent activity</h2><button data-act="tab" data-t="history">See all</button></div>'+
     '<div class="panel">'+recent.map(txRow).join('')+'</div>'+
-    '<p class="demo">Demo mode · no real money moves</p>';
+    '<p class="notice">Simulation only · no real payments</p>';
 }
 function act(icon,a,label){return '<button class="act" data-act="'+a+'"><span class="b">'+ic(icon)+'</span>'+label+'</button>'}
 
@@ -377,7 +377,7 @@ function cardsView(){
    sw('freeze',S.frozen,'Freeze card','Block all payments instantly')+
    sw('online',S.online,'Online payments','Allow web and app purchases')+'</div>'+
    '<div class="sect"><h2>Limits</h2></div><div class="panel"><div class="kv"><span>Online / POS</span><span class="num">'+rs(100000)+' per day</span></div><div class="kv"><span>ATM withdrawal</span><span class="num">'+rs(50000)+' per day</span></div></div>'+
-   '<p class="demo">Demo card · not valid for real payments</p>';
+   '<p class="notice">Sample card · not valid for real payments</p>';
 }
 
 function moreView(){
@@ -386,11 +386,11 @@ function moreView(){
    '<section class="panel pad" style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="avatar" style="width:54px;height:54px;font-size:18px">'+esc(initials(S.name))+'</div><div style="min-width:0"><b class="num" style="font-size:18px;display:block;overflow:hidden;text-overflow:ellipsis">'+esc(S.name)+'</b><small style="color:var(--muted)">Savings account · Verified</small></div></section>'+
    '<label class="field"><span>Account holder name</span><input id="nm" type="text" maxlength="30" value="'+esc(S.name)+'" data-change="name" autocomplete="off"></label>'+
    '<div class="sect"><h2>Account details</h2></div><div class="panel">'+kv('Account no.',ACCT,1)+kv('IBAN',IBAN,1)+kv('Branch','Digital · Karachi')+kv('Daily transfer limit',rs(200000))+'</div>'+
-   '<div class="sect"><h2>Demo tools</h2></div>'+
-   '<button class="btn" data-act="addFunds">'+ic('plus')+'Add Rs 1,00,000 demo funds</button>'+
-   '<button class="btn ghost" data-act="reset">Reset demo data</button>'+
+   '<div class="sect"><h2>Simulation controls</h2></div>'+
+   '<button class="btn" data-act="addFunds">'+ic('plus')+'Add Rs 1,00,000 sample funds</button>'+
+   '<button class="btn ghost" data-act="reset">Reset sample data</button>'+
    '<button class="btn ghost" data-act="lock">'+ic('lock')+'Lock app</button>'+
-   '<p class="demo">U Paisa demo · PIN is 1234 · no real money or bank account is connected</p>';
+   '<p class="notice">Simulation only · no real money or bank account is connected</p>';
 }
 
 function tabView(){
@@ -446,7 +446,7 @@ function billsView(){
   var b=BILLERS.filter(function(x){return x.id===d.biller})[0], bill=d.bill;
   return head(b.name)+
    '<label class="field"><span>Consumer / reference number</span><input id="cons" data-bind="cons" data-num="1" inputmode="numeric" maxlength="14" value="'+esc(d.cons||'')+'" placeholder="Enter your number" autocomplete="off"></label>'+
-   (bill?'':'<button class="btn" data-act="fetchBill">Fetch bill</button><button class="btn ghost" data-act="demoBill">Use demo number</button>')+
+   (bill?'':'<button class="btn" data-act="fetchBill">Fetch bill</button><button class="btn ghost" data-act="sampleBill">Use sample number</button>')+
    errHTML()+
    (bill?'<section class="panel pad billbox"><span class="tag">Unpaid</span><div class="big">'+rs(bill.amt)+'</div>'+
      '<div class="kv"><span>Customer</span><span>'+esc(bill.holder)+'</span></div><div class="kv"><span>Billing month</span><span>'+bill.month+'</span></div><div class="kv"><span>Due date</span><span>'+bill.due+'</span></div></section>'+balNote()+'<div style="height:10px"></div><button class="btn" data-act="payBill">Pay '+rs(bill.amt)+'</button>':'');
@@ -474,7 +474,7 @@ function receiptView(){
    '<div class="perf"></div>'+
    '<div class="rbody"><div class="kv"><span>Status</span><span><span class="ok-pill">Successful</span></span></div>'+
    rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'+
-   '<div class="rfoot">Thank you for banking with U Paisa<small>Demo receipt · no real money moved</small></div></article>'+
+   '<div class="rfoot">Thank you for banking with U Paisa<small>Simulation receipt · no real money moved</small></div></article>'+
    '<div class="rbtns"><button class="btn" data-act="done">Done</button><button class="btn ghost" data-act="copy" data-v="'+esc(t.id)+'">'+ic('copy')+'Copy reference</button></div>';
 }
 
@@ -492,7 +492,7 @@ function dots(){var h='';for(var i=0;i<6;i++)h+='<span class="dot '+(i<ui.pin.le
 function lockView(){
   return '<div class="lock"><div class="mark">U<i>.</i></div><h1>U Paisa</h1><p>Welcome back, '+esc(S.name.split(' ')[0])+'</p>'+
    dots()+'<p style="min-height:22px;color:var(--neg);font-size:14px" role="alert">'+(ui.err||'Enter your 6-digit PIN')+'</p>'+keypad()+
-   '<span class="demohint">Demo only · No real payments</span></div>';
+   '<span class="notice-pill">Simulation only · No real payments</span></div>';
 }
 
 function sheetView(){
@@ -592,7 +592,7 @@ var A={
    ui.data.bill={amt:Math.round((1800+h%14200)/10)*10,holder:HOLDERS[h%HOLDERS.length],month:'Oct 2026',due:fdate(Date.now()+7*DAY).split(',')[0]};
    ui.err='';render();
  },
- demoBill:function(){ui.data.cons='0142889012';A.fetchBill()},
+ sampleBill:function(){ui.data.cons='0142889012';A.fetchBill()},
  payBill:function(){
    var b=BILLERS.filter(function(x){return x.id===ui.data.biller})[0],bill=ui.data.bill;
    if(bill.amt>S.balance){ui.err='Insufficient balance. You have '+rs(S.balance)+'.';return render()}
@@ -618,10 +618,10 @@ var A={
  },
  addFunds:function(){
    S.balance+=100000;
-   S.tx.push({id:newRef(),type:'in',cat:'add',title:'Demo funds added',sub:'U Paisa demo credit',amt:100000,ts:Date.now(),rows:[['From','U Paisa demo credit'],['Type','Demo funds']],bal:S.balance});
+   S.tx.push({id:newRef(),type:'in',cat:'add',title:'Sample funds added',sub:'Sample wallet credit',amt:100000,ts:Date.now(),rows:[['From','Sample wallet credit'],['Type','Sample funds']],bal:S.balance});
    save();render();toast('Rs 1,00,000 added to your balance');
  },
- reset:function(){var nm=S.name;S=seed();S.name=nm;save();ui.filter='all';render();toast('Demo data reset to Rs 1,00,000')}
+ reset:function(){var nm=S.name;S=seed();S.name=nm;save();ui.filter='all';render();toast('Sample data reset to Rs 1,00,000')}
 };
 
 var app=document.getElementById('app');
